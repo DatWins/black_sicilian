@@ -5,24 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Black Sicilian – Variation Tree</title>
 <style>
-:root{--paper:#faf8f5;--ink:#2a2a2a;--muted:#6b7b8d;--line:#d3d8de;--side:#f0eeeb;
---main:#1a5276;--var:#6c757d;--hl:#fff3cd;--hlink:rgba(26,82,118,.08);
---light:#f0d9b5;--dark:#b58863;--lm:rgba(20,100,20,.18);--sel:rgba(26,82,118,.13);
---btn:#e8e6e1;--btnb:#ccc9c3;
---fs:17px;--bw:min(44vw, calc(100vh - 290px), 680px)}
-:root[data-theme="dark"]{--paper:#1e1e1e;--ink:#d4d4d4;--muted:#8a9bae;--line:#3e4452;--side:#252526;
---main:#5dade2;--var:#9ea7b1;--hl:#3e3519;--hlink:rgba(93,173,226,.1);
---light:#a08560;--dark:#6d5440;--lm:rgba(50,160,50,.2);--sel:rgba(93,173,226,.15);
---btn:#333;--btnb:#555}
+:root{--paper:#fbfaf7;--ink:#1d1f22;--muted:#5d6670;--line:#e2e0da;--side:#f2f0eb;
+--main:#1f4fa3;--var:#2b2f36;--hl:#ffe08a;--hlink:#e8eefb;
+--light:#dee3e6;--dark:#8ca2ad;--lm:rgba(155,199,0,.45);--sel:rgba(20,85,30,.5);
+--btn:#ffffff;--btnb:#cfd5db;
+--fs:21px;--bw:min(44vw, calc(100vh - 290px), 680px)}
+:root[data-theme="dark"]{--paper:#16191d;--ink:#e4e6e9;--muted:#9aa3ad;--line:#2c3238;--side:#1d2126;
+--main:#86b4ff;--var:#d5d9de;--hl:#6b5a1e;--hlink:#25324a;
+--light:#dee3e6;--dark:#8ca2ad;--lm:rgba(155,199,0,.45);--sel:rgba(20,85,30,.5);
+--btn:#232930;--btnb:#3a434c}
 
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;font-size:var(--fs);line-height:1.65;color:var(--ink);background:var(--paper)}
+body{font-family:Georgia,"Iowan Old Style","Palatino Linotype",serif;font-size:var(--fs);line-height:1.6;color:var(--ink);background:var(--paper)}
 a{color:var(--main);text-decoration:none}
 
 /* top bar */
 .top{display:flex;align-items:center;gap:10px;padding:6px 18px;background:var(--side);border-bottom:1px solid var(--line);height:52px;position:sticky;top:0;z-index:20}
 .top .t{font-weight:700;font-size:17px;font-family:system-ui,sans-serif;color:var(--main);white-space:nowrap}
-.top button{font-size:14px;padding:5px 12px;border-radius:4px;border:1px solid var(--btnb);background:var(--btn);color:var(--ink);cursor:pointer;font-family:system-ui,sans-serif}
+.top button{font:inherit;font-family:system-ui,"Segoe UI",sans-serif;font-size:15px;padding:6px 12px;border-radius:7px;border:1px solid var(--btnb);background:var(--btn);color:var(--ink);cursor:pointer;min-width:40px}
+.top button:hover{border-color:var(--main)}
 .top button:hover{filter:brightness(.93)}
 
 /* layout */
@@ -31,9 +32,9 @@ a{color:var(--main);text-decoration:none}
 /* sidebar */
 nav.toc{background:var(--side);border-right:1px solid var(--line);padding:12px 0;overflow-y:auto;position:sticky;top:52px;height:calc(100vh - 52px)}
 nav.toc .h{font-family:system-ui,sans-serif;font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:4px 16px 10px}
-nav.toc a{display:block;padding:5px 16px;font-size:14px;font-family:system-ui,sans-serif;color:var(--ink);cursor:pointer;border-left:3px solid transparent;line-height:1.35}
-nav.toc a:hover{background:var(--hlink)}
-nav.toc a.on{background:var(--hlink);border-left-color:var(--main);font-weight:600;color:var(--main)}
+nav.toc a{display:block;padding:8px 10px 8px 12px;margin:2px 0;border-radius:6px;border-left:4px solid transparent;font-size:15px;font-family:system-ui,"Segoe UI",sans-serif;color:var(--ink);font-weight:600;cursor:pointer;text-decoration:none;line-height:1.35}
+nav.toc a:hover{background:var(--hlink);color:var(--main)}
+nav.toc a.on{background:var(--main);color:#fff;font-weight:700;border-left-color:#f2b500}
 
 /* main content */
 main{padding:24px 32px 80px;max-width:900px;overflow-y:auto}
@@ -45,7 +46,8 @@ main .gamehead{font-size:.9em;color:var(--muted);margin-bottom:18px;font-family:
 aside.bp{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;padding:16px;border-left:1px solid var(--line)}
 .bhead{display:flex;gap:8px;margin-bottom:10px;font-family:system-ui,sans-serif;font-size:14px;color:var(--muted)}
 .ctrls{display:flex;gap:8px;margin-left:0;margin-top:12px;flex-wrap:wrap}
-.ctrls button{font-size:20px;padding:4px 2px;cursor:pointer;border:1px solid var(--btnb);background:var(--btn);color:var(--ink);border-radius:4px;min-width:48px}
+.ctrls button{font-size:20px;padding:6px 2px;cursor:pointer;border:1px solid var(--btnb);background:var(--btn);color:var(--ink);border-radius:7px;min-width:48px}
+.ctrls button:hover{border-color:var(--main)}
 .ctrls button:hover{filter:brightness(.93)}
 .msg{margin-top:6px;font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);min-height:1.4em}
 
