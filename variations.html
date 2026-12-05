@@ -130,7 +130,9 @@ aside.bp{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;paddin
 
 /* Practical setup info */
 .setup-info{font-size:.82em;font-family:system-ui,sans-serif;color:var(--muted);font-style:normal;margin-left:4px}
-.setup-info .plan-moves{color:var(--main);font-weight:600}
+.setup-info .plan-moves{font-weight:600}
+.plan-mv{color:var(--main);cursor:pointer;text-decoration:none}
+.plan-mv:hover{text-decoration:underline}
 
 /* responsive */
 .tog{display:none}
@@ -2271,7 +2273,13 @@ function renderNode(node, depth, isFirst) {
         // Extract the game reference
         const refMatch = cmt.match(/(\d\/\d-\d\/\d|\d-\d|\*)\s*\((\d+)\)\s+(\S+)\s+(?:vs|versus)\s+(\S+),\s*(Lichess\s+\S+),\s*(lichess\.org\/game\/(\w+))/);
         html += ' <span class="setup-info">';
-        html += '<span class="plan-moves">' + moves + '</span>';
+        const planArr = moves.split(',').map(function(m){return m.trim()}).filter(function(m){return m});
+        html += '<span class="plan-moves">';
+        planArr.forEach(function(pm, pi) {
+          if (pi > 0) html += ', ';
+          html += '<a class="plan-mv" onclick="playPlanMove(' + node.id + ',\'' + pm.replace(/'/g,"\\'") + '\')">' + pm + '</a>';
+        });
+        html += '</span>';
         if (refMatch) {
           html += ' <a class="game-ref" href="https://' + refMatch[6] + '" target="_blank" title="' + refMatch[3] + ' vs ' + refMatch[4] + '">' + refMatch[1] + ' (' + refMatch[2] + ')</a>';
         }
@@ -2432,6 +2440,21 @@ function arrowSVG(arrows) {
 /* ══════════════════════════════════
    NAVIGATION
    ══════════════════════════════════ */
+function playPlanMove(nodeId, san) {
+  const node = allNodes[nodeId];
+  if (!node) return;
+  const chess = new Chess(node.fen);
+  const m = chess.move(san);
+  if (m) {
+    const bdEl = document.getElementById('bd');
+    bdEl.innerHTML = boardHTML(chess.fen(), m.from, m.to);
+    const whoEl = document.getElementById('who');
+    const side = chess.turn() === 'w' ? 'Black' : 'White';
+    whoEl.innerHTML = '<b>' + side + '</b> plan: ' + san;
+    document.getElementById('status').textContent = 'Suggested setup move';
+  }
+}
+
 function goToNode(id) {
   const node = allNodes[id];
   if (!node) return;
@@ -2454,8 +2477,8 @@ function goToNode(id) {
 
   // Update status
   const statusEl = document.getElementById('status');
-  if (node.children.length === 0 && node.nag && NAG_INFO[node.nag]) {
-    const info = NAG_INFO[node.nag];
+  if (node.children.length === 0 && node.nag && NAG_INFO['$' + node.nag]) {
+    const info = NAG_INFO['$' + node.nag];
     statusEl.innerHTML = 'End of line <span class="eval-badge ' + info.cls + '">' + info.sym + ' ' + info.text + '</span>';
   } else if (node.children.length === 0) {
     statusEl.textContent = 'End of line';
