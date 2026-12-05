@@ -2169,6 +2169,32 @@ function buildTree(tokens) {
 /* ══════════════════════════════════
    TREE RENDERER (HTML)
    ══════════════════════════════════ */
+const NAG_INFO = {
+  '$1': {sym:'!', text:'Good move', cls:'eq'},
+  '$2': {sym:'?', text:'Mistake', cls:'wdec'},
+  '$3': {sym:'!!', text:'Brilliant move', cls:'eq'},
+  '$4': {sym:'??', text:'Blunder', cls:'wdec'},
+  '$5': {sym:'!?', text:'Interesting move', cls:'eq'},
+  '$6': {sym:'?!', text:'Dubious move', cls:'wsl'},
+  '$7': {sym:'□', text:'Forced move', cls:'eq'},
+  '$10': {sym:'=', text:'Equal position', cls:'eq'},
+  '$11': {sym:'=', text:'Equal position', cls:'eq'},
+  '$13': {sym:'∞', text:'Unclear position', cls:'eq'},
+  '$14': {sym:'⩲', text:'White is slightly better', cls:'wsl'},
+  '$15': {sym:'⩱', text:'Black is slightly better', cls:'bsl'},
+  '$16': {sym:'±', text:'White is better', cls:'wmod'},
+  '$17': {sym:'∓', text:'Black is better', cls:'bmod'},
+  '$18': {sym:'+-', text:'White is winning', cls:'wdec'},
+  '$19': {sym:'-+', text:'Black is winning', cls:'bdec'},
+  '$22': {sym:'⨀', text:'Zugzwang', cls:'eq'},
+  '$32': {sym:'⟳', text:'Development advantage', cls:'wsl'},
+  '$36': {sym:'→', text:'Initiative', cls:'wsl'},
+  '$40': {sym:'↑', text:'Attack', cls:'wmod'},
+  '$44': {sym:'=∞', text:'Compensation', cls:'eq'},
+  '$132': {sym:'⇆', text:'Counterplay', cls:'bsl'},
+  '$138': {sym:'⨁', text:'Time pressure', cls:'eq'}
+};
+
 function renderTree(node, depth) {
   if (!node) return '';
   let html = '';
