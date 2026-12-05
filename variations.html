@@ -102,6 +102,7 @@ aside.bp{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;paddin
 
 /* Comments */
 .var-tree .cmt{color:var(--muted);font-style:italic;font-size:.88em;margin:0 2px}
+.root-comment{color:var(--ink);font-size:.95em;line-height:1.6;margin:0 0 1.2em 0;padding:.8em 1em;background:var(--side);border-radius:6px;border-left:3px solid var(--main)}
 
 /* Game reference links */
 .var-tree .game-ref{color:var(--main);font-size:.82em;font-family:system-ui,sans-serif;text-decoration:underline;cursor:pointer}
@@ -2208,6 +2209,16 @@ const NAG_INFO = {
 function renderTree(node, depth) {
   if (!node) return '';
   let html = '';
+
+  // Render root comment (structure chapters have their main text here)
+  if (node.comment && depth === 0 && !node.san) {
+    let cmt = node.comment;
+    // Remove arrow/circle annotations
+    cmt = cmt.replace(/\[%cal\s+[^\]]+\]/g, '').replace(/\[%csl\s+[^\]]+\]/g, '').trim();
+    if (cmt.length > 0) {
+      html += '<div class="root-comment">' + escHTML(cmt) + '</div>';
+    }
+  }
 
   // Render children (the mainline continuation)
   for (let i = 0; i < node.children.length; i++) {
