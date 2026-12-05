@@ -70,7 +70,7 @@ aside.bp{position:sticky;top:52px;height:calc(100vh - 52px);overflow:auto;paddin
 
 /* boards */
 .bwrap{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;width:max-content}
-.bd{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;border:2px solid #5b6f79;user-select:none}
+.bd{display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);aspect-ratio:1;border:2px solid #5b6f79;user-select:none;position:relative;overflow:hidden}
 .sq{position:relative}
 .sq.l{background:var(--light)} .sq.d{background:var(--dark)}
 .sq.lm::after{content:"";position:absolute;inset:0;background:var(--lm)}
@@ -2253,8 +2253,8 @@ function renderNode(node, depth, isFirst) {
     html += '<a class="mv ' + cls + '" data-id="' + node.id + '" onclick="goToNode(' + node.id + ')">' + node.san + '</a>';
 
     // NAG badge
-    if (node.nag && NAG_INFO[node.nag]) {
-      const info = NAG_INFO[node.nag];
+    if (node.nag && NAG_INFO['$' + node.nag]) {
+      const info = NAG_INFO['$' + node.nag];
       html += '<span class="eval-badge ' + info.cls + '" title="' + info.text + '">' + info.sym + '</span>';
     }
 
@@ -2262,7 +2262,7 @@ function renderNode(node, depth, isFirst) {
     if (node.comment) {
       let cmt = node.comment;
       // Remove arrow annotations already parsed
-      cmt = cmt.replace(/\[%cal\s+[^\]]+\]/g, '').trim();
+      cmt = cmt.replace(/\[%cal\s+[^\]]+\]/g, '').replace(/\[%csl\s+[^\]]+\]/g, '').trim();
       // Extract and format practical setup info
       const setupMatch = cmt.match(/Typical practical setup \((\d+) games?\):\s*([^.]+)\./);
       if (setupMatch) {
