@@ -2443,14 +2443,20 @@ function arrowSVG(arrows) {
 function playPlanMove(nodeId, san) {
   const node = allNodes[nodeId];
   if (!node) return;
-  const chess = new Chess(node.fen);
-  const m = chess.move(san);
+  var chess = new Chess(node.fen);
+  var m = chess.move(san);
+  if (!m) {
+    // Plan moves are Black's suggestions; if it's White's turn, flip side and retry
+    var parts = node.fen.split(' ');
+    parts[1] = parts[1] === 'w' ? 'b' : 'w';
+    chess = new Chess(parts.join(' '));
+    m = chess.move(san);
+  }
   if (m) {
-    const bdEl = document.getElementById('bd');
+    var bdEl = document.getElementById('bd');
     bdEl.innerHTML = boardHTML(chess.fen(), m.from, m.to);
-    const whoEl = document.getElementById('who');
-    const side = chess.turn() === 'w' ? 'Black' : 'White';
-    whoEl.innerHTML = '<b>' + side + '</b> plan: ' + san;
+    var whoEl = document.getElementById('who');
+    whoEl.innerHTML = '<b>Black</b> plan: ' + san;
     document.getElementById('status').textContent = 'Suggested setup move';
   }
 }
