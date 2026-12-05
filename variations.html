@@ -2313,6 +2313,8 @@ function fenToBoard(fen) {
   return board;
 }
 
+const PIECE_MAP = {p:'bP',r:'bR',n:'bN',b:'bB',q:'bQ',k:'bK',P:'wP',R:'wR',N:'wN',B:'wB',Q:'wQ',K:'wK'};
+
 function boardHTML(fen, lastFrom, lastTo) {
   const board = fenToBoard(fen);
   let html = '';
