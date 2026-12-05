@@ -2274,10 +2274,11 @@ function renderNode(node, depth, isFirst) {
         const refMatch = cmt.match(/(\d\/\d-\d\/\d|\d-\d|\*)\s*\((\d+)\)\s+(\S+)\s+(?:vs|versus)\s+(\S+),\s*(Lichess\s+\S+),\s*(lichess\.org\/game\/(\w+))/);
         html += ' <span class="setup-info">';
         const planArr = moves.split(',').map(function(m){return m.trim()}).filter(function(m){return m});
+        var planJson = JSON.stringify(planArr);
         html += '<span class="plan-moves">';
         planArr.forEach(function(pm, pi) {
           if (pi > 0) html += ', ';
-          html += '<a class="plan-mv" onclick="playPlanMove(' + node.id + ',\'' + pm.replace(/'/g,"\\'") + '\')">' + pm + '</a>';
+          html += '<a class="plan-mv" onclick="playPlanMove(' + node.id + ',' + pi + ',' + planJson.replace(/"/g,'&quot;') + ')">' + pm + '</a>';
         });
         html += '</span>';
         if (refMatch) {
@@ -2440,24 +2441,29 @@ function arrowSVG(arrows) {
 /* ══════════════════════════════════
    NAVIGATION
    ══════════════════════════════════ */
-function playPlanMove(nodeId, san) {
-  const node = allNodes[nodeId];
+function playPlanMove(nodeId, idx, planArr) {
+  var node = allNodes[nodeId];
   if (!node) return;
-  var chess = new Chess(node.fen);
-  var m = chess.move(san);
-  if (!m) {
-    // Plan moves are Black's suggestions; if it's White's turn, flip side and retry
-    var parts = node.fen.split(' ');
-    parts[1] = parts[1] === 'w' ? 'b' : 'w';
-    chess = new Chess(parts.join(' '));
-    m = chess.move(san);
-  }
+  var bdEl = document.getElementById('bd');
+  var whoEl = document.getElementById('who');
+  var statusEl = document.getElementById('status');
+  // Plan moves are always Black's target placements
+  var fen = node.fen;
+  var parts = fen.split(' ');
+  if (parts[1] === 'w') { parts[1] = 'b'; fen = parts.join(' '); }
+  // Try the clicked move individually from the base position
+  var chess = new Chess(fen);
+  var m = chess.move(planArr[idx]);
   if (m) {
-    var bdEl = document.getElementById('bd');
     bdEl.innerHTML = boardHTML(chess.fen(), m.from, m.to);
-    var whoEl = document.getElementById('who');
-    whoEl.innerHTML = '<b>Black</b> plan: ' + san;
-    document.getElementById('status').textContent = 'Suggested setup move';
+    whoEl.innerHTML = '<b>Black</b> plan: ' + planArr[idx];
+    statusEl.textContent = 'Setup move ' + (idx+1) + ' of ' + planArr.length;
+  } else {
+    // Move not legal from current position (e.g. blocked by opponent piece)
+    // Show the base board with an explanation
+    bdEl.innerHTML = boardHTML(node.fen, node.from, node.to);
+    whoEl.innerHTML = '<b>Black</b> plan: ' + planArr[idx] + ' <span style="color:var(--muted);font-size:0.85em">(needs prior moves)</span>';
+    statusEl.textContent = 'Target setup: ' + planArr.join(', ');
   }
 }
 
